@@ -1,0 +1,6 @@
+{
+  "name": "Bloom For You",
+  "description": "A personalized romantic surprise link generator with an animated gift box reveal, blooming botanical roses, and a keepsake love letter experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

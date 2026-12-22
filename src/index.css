@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bloom-bg: #FFF5F7;
+  --color-bloom-pink: #F48FB1;
+  --color-bloom-rose: #E85D83;
+  --color-bloom-rose-dark: #D1476F;
+  --color-bloom-blush: #FFD6E2;
+  --color-bloom-ink: #53333F;
+  --color-bloom-muted: #84616F;
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FFF5F7;
+    color: #53333F;
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FFF5F7;
+    color: #53333F;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: "Cormorant Garamond", Georgia, Cambria, serif;
+    text-wrap: balance;
+  }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg) scale(0.95);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 38px), 48vh, 0) rotate(140deg) scale(1);
+    opacity: 0.68;
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 38px) * -0.5), 112vh, 0) rotate(290deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes heart-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.62;
+  }
+  80% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(var(--float-x, 18px), -140px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes glow-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.82;
+  }
+}
+
+@keyframes shimmer-soft {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+.petal-fall {
+  animation-name: petal-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.heart-rise {
+  animation-name: heart-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.glow-orb {
+  animation: glow-breathe 5.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.sparkle-twinkle {
+  animation: shimmer-soft 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.gift-perspective {
+  perspective: 1100px;
+}
+
+.gift-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .petal-fall,
+  .heart-rise,
+  .glow-orb,
+  .sparkle-twinkle {
+    animation: none !important;
+    opacity: 0.35;
+  }
+}
